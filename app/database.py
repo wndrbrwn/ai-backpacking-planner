@@ -1,0 +1,29 @@
+import sqlite3
+
+DB_PATH = "backpacking.db"
+
+
+def get_conn():
+    conn = sqlite3.connect(DB_PATH)
+    conn.row_factory = sqlite3.Row
+    try:
+        yield conn
+    finally:
+        conn.close()
+
+
+def init_db():
+    conn = sqlite3.connect(DB_PATH)
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS gear (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            category TEXT NOT NULL,
+            weight_g INTEGER NOT NULL,
+            quantity INTEGER NOT NULL DEFAULT 1
+        )
+        """
+    )
+    conn.commit()
+    conn.close()
