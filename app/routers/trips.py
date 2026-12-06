@@ -1,8 +1,9 @@
 import sqlite3
 
 from fastapi import APIRouter, Depends, HTTPException, Query
-from app.schemas import FoodPlan, Trip, TripCreate, TripUpdate
+from app.schemas import FoodPlan, Trip, TripCreate, TripUpdate, WaterPlan
 from app.services.food import food_plan
+from app.services.water import water_plan
 from app.database import get_conn
 
 
@@ -68,3 +69,11 @@ def trip_food(
     if row is None:
         raise HTTPException(404, "여행을 찾을 수 없습니다")
     return food_plan(row["days"], row["people"], row["season"], emergency_days)
+
+@router.get("/{trip_id}/water", response_model=WaterPlan)
+def trip_water(trip_id: int, conn: sqlite3.Connection = Depends(get_conn)):
+    row = conn.execute("SELECT * FROM trips WHERE id = ?", (trip_id,)).fetchone()
+    if row is None:
+        raise HTTPException(404, "여행을 찾을 수 없습니다")
+    has_source = bool(row["water_sources"].strip())
+    return water_plan(row["days"], row["people"], row["season"], has_source)
