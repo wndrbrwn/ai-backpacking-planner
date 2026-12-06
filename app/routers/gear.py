@@ -18,6 +18,19 @@ def create_gear(data: GearCreate, conn: sqlite3.Connection = Depends(get_conn)):
     conn.commit()
     return {**data.model_dump(), "id": cur.lastrowid}
 
+@router.post("/bulk", response_model=list[Gear], status_code=201)
+def create_gear_bulk(
+    items: list[GearCreate], conn: sqlite3.Connection = Depends(get_conn)
+):
+    result = []
+    for data in items:
+        cur = conn.execute(
+            "INSERT INTO gear (name, category, weight_g, quantity) VALUES (?, ?, ?, ?)",
+            (data.name, data.category, data.weight_g, data.quantity),
+        )
+        result.append({**data.model_dump(), "id": cur.lastrowid})
+    conn.commit()
+    return result
 
 @router.get("", response_model=list[Gear])
 def list_gear(conn: sqlite3.Connection = Depends(get_conn)):
@@ -67,3 +80,13 @@ def delete_gear(gear_id: int, conn: sqlite3.Connection = Depends(get_conn)):
     conn.commit()
     if cur.rowcount == 0:
         raise HTTPException(404, "장비를 찾을 수 없습니다")
+    
+@router.post("/bulk-delete", status_code=204)
+def delete_gear_bulk(ids: list[int], conn: sqlite3.Connection = Depends(get_conn)):
+    conn.executemany("DELETE FROM gear WHERE id = ?", [(i,) for i in ids])
+    conn.commit()
+
+@router.delete("", status_code=204)
+def delete_all_gear(conn: sqlite3.Connection = Depends(get_conn)):
+    conn.execute("DELETE FROM gear")
+    conn.commit()
