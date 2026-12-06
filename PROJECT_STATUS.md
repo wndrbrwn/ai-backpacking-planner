@@ -3,6 +3,8 @@
 ## 현재까지 완료
 - 프로젝트 초기화 (venv, Git, GitHub)
 - MVP 1: 장비 CRUD + 총 무게/카테고리별 무게 계산
+- MVP 2: trips CRUD, 식량 계산(/trips/{id}/food), 물 계산(/trips/{id}/water),
+  총 배낭 무게(/trips/{id}/pack-summary)
 
 ## 수정/생성한 파일
 - app/main.py, app/database.py, app/schemas.py
@@ -30,5 +32,5 @@
 - 없음
 
 ## 다음 작업
-- MVP 2: trips 테이블/API (여행 일수, 인원, 계절, 코스)
-- 식량(칼로리/무게)·물 보급 계산 서비스
+- MVP 3: OpenRouter 연동, AI 준비물 추천 + 체크리스트 생성
+  (입력: trip 정보 + 보유 장비 + pack-summary)

@@ -61,6 +61,7 @@ class FoodPlan(BaseModel):
     total_weight_g: int
     total_weight_kg: float
 
+
 class WaterPlan(BaseModel):
     daily_need_l_per_person: float
     total_need_l: float
@@ -68,4 +69,15 @@ class WaterPlan(BaseModel):
     carry_l_total: float
     carry_weight_g: int
     purification_needed: bool
+    warnings: list[str]
+
+
+class PackSummary(BaseModel):
+    gear_g: int
+    food_g: int
+    water_g: int
+    base_weight_g: int
+    consumable_g: int
+    total_g: int
+    total_kg: float
     warnings: list[str]
