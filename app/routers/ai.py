@@ -1,7 +1,13 @@
-from fastapi import APIRouter, HTTPException
+import sqlite3
+
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 
+from app.database import get_conn
+from app.schemas import AIChecklist
+from app.services.ai_checklist import generate_checklist
 from app.services.llm import LLMError, chat
+from app.services.trip_context import build_context
 
 router = APIRouter(prefix="/ai", tags=["ai"])
 
@@ -17,3 +23,18 @@ def ping(data: PingRequest):
     except LLMError as e:
         raise HTTPException(502, str(e))
     return {"reply": reply}
+
+
+@router.post("/trips/{trip_id}/checklist", response_model=AIChecklist)
+def trip_checklist(trip_id: int, conn: sqlite3.Connection = Depends(get_conn)):
+    row = conn.execute("SELECT * FROM trips WHERE id = ?", (trip_id,)).fetchone()
+    if row is None:
+        raise HTTPException(404, "여행을 찾을 수 없습니다")
+
+    gear_rows = [dict(r) for r in conn.execute("SELECT * FROM gear").fetchall()]
+    ctx = build_context(dict(row), gear_rows)
+
+    try:
+        return generate_checklist(ctx)
+    except LLMError as e:
+        raise HTTPException(502, str(e))

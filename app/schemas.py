@@ -81,3 +81,16 @@ class PackSummary(BaseModel):
     total_g: int
     total_kg: float
     warnings: list[str]
+
+
+class MissingItem(BaseModel):
+    name: str
+    category: str
+    reason: str
+    priority: Literal["essential", "recommended", "optional"]
+
+
+class AIChecklist(BaseModel):
+    summary: str
+    missing_items: list[MissingItem]
+    tips: list[str] = []
