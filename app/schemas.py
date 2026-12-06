@@ -45,3 +45,18 @@ class TripUpdate(BaseModel):
 
 class Trip(TripCreate):
     id: int
+
+
+class MealInfo(BaseModel):
+    kcal: int
+    weight_g: int
+
+
+class FoodPlan(BaseModel):
+    planned_days: int
+    per_person_per_day_kcal: int
+    per_person_per_day_g: int
+    meals_per_day: dict[str, MealInfo]
+    total_kcal: int
+    total_weight_g: int
+    total_weight_kg: float

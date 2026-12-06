@@ -1,9 +1,10 @@
 import sqlite3
 
-from fastapi import APIRouter, Depends, HTTPException
-
+from fastapi import APIRouter, Depends, HTTPException, Query
+from app.schemas import FoodPlan, Trip, TripCreate, TripUpdate
+from app.services.food import food_plan
 from app.database import get_conn
-from app.schemas import Trip, TripCreate, TripUpdate
+
 
 router = APIRouter(prefix="/trips", tags=["trips"])
 
@@ -56,3 +57,14 @@ def delete_trip(trip_id: int, conn: sqlite3.Connection = Depends(get_conn)):
     conn.commit()
     if cur.rowcount == 0:
         raise HTTPException(404, "여행을 찾을 수 없습니다")
+    
+@router.get("/{trip_id}/food", response_model=FoodPlan)
+def trip_food(
+    trip_id: int,
+    emergency_days: int = Query(1, ge=0, le=3),
+    conn: sqlite3.Connection = Depends(get_conn),
+):
+    row = conn.execute("SELECT * FROM trips WHERE id = ?", (trip_id,)).fetchone()
+    if row is None:
+        raise HTTPException(404, "여행을 찾을 수 없습니다")
+    return food_plan(row["days"], row["people"], row["season"], emergency_days)
