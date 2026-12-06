@@ -25,5 +25,19 @@ def init_db():
         )
         """
     )
+
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS trips (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            course TEXT NOT NULL DEFAULT '',
+            days INTEGER NOT NULL,
+            people INTEGER NOT NULL DEFAULT 1,
+            season TEXT NOT NULL,
+            water_sources TEXT NOT NULL DEFAULT ''
+        )
+        """
+    )
     conn.commit()
     conn.close()
