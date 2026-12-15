@@ -1,0 +1,179 @@
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap");
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--charcoal);
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+/* ---------- Header / Nav ---------- */
+.site-header {
+  background: var(--forest);
+  border-bottom: var(--pixel-border);
+}
+.site-header__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.logo {
+  font-family: var(--font-pixel);
+  font-size: 14px;
+  color: var(--cream);
+  text-decoration: none;
+}
+.nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.nav a {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--cream);
+  text-decoration: none;
+  padding: 8px 12px;
+  border: 2px solid transparent;
+}
+.nav a:hover {
+  border-color: var(--cream);
+}
+.nav a.active {
+  background: var(--cream);
+  color: var(--forest-dark);
+}
+
+/* ---------- Main ---------- */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 28px 20px 60px;
+}
+.page-title {
+  font-family: var(--font-pixel);
+  font-size: 18px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+  color: var(--forest-dark);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--gap);
+}
+
+/* ---------- Card ---------- */
+.card {
+  background: #fffaf0;
+  border: var(--pixel-border);
+  box-shadow: var(--pixel-shadow);
+  padding: 18px;
+}
+.card__label {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--forest);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+.card__value {
+  font-size: 28px;
+  font-weight: 700;
+}
+.card__sub {
+  font-size: 14px;
+  color: var(--charcoal-light);
+  margin-top: 4px;
+}
+
+/* ---------- Buttons / Forms ---------- */
+.btn {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  padding: 10px 14px;
+  background: var(--forest);
+  color: var(--cream);
+  border: var(--pixel-border);
+  box-shadow: 3px 3px 0 var(--charcoal);
+  cursor: pointer;
+}
+.btn:hover {
+  background: var(--forest-light);
+}
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--charcoal);
+}
+.btn--danger {
+  background: var(--danger);
+}
+.btn--ghost {
+  background: transparent;
+  color: var(--charcoal);
+}
+
+input,
+select,
+textarea {
+  font-family: var(--font-body);
+  font-size: 15px;
+  padding: 8px 10px;
+  border: 2px solid var(--charcoal);
+  background: #fff;
+  color: var(--charcoal);
+  width: 100%;
+}
+label {
+  font-size: 13px;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* ---------- Status ---------- */
+.badge {
+  display: inline-block;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  padding: 4px 8px;
+  border: 2px solid var(--charcoal);
+  background: var(--cream-dark);
+}
+.badge--ok {
+  background: var(--forest-light);
+  color: #fff;
+}
+.badge--err {
+  background: var(--danger);
+  color: #fff;
+}
+
+.empty {
+  padding: 32px;
+  text-align: center;
+  color: var(--charcoal-light);
+  border: 3px dashed var(--charcoal-light);
+}
+
+@media (max-width: 600px) {
+  .page-title {
+    font-size: 14px;
+  }
+  .nav a {
+    font-size: 9px;
+    padding: 6px 8px;
+  }
+}

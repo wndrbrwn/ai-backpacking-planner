@@ -1,0 +1,141 @@
+.weight-bar {
+  margin-bottom: 20px;
+}
+.weight-bar__row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.meter {
+  height: 18px;
+  margin: 10px 0 6px;
+  border: var(--pixel-border);
+  background: var(--cream-dark);
+}
+.meter__fill {
+  height: 100%;
+  width: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--forest-light) 0 10px,
+    var(--forest) 10px 12px
+  );
+  transition: width 0.3s steps(8);
+}
+.meter__fill.over {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--danger) 0 10px,
+    #8f352b 10px 12px
+  );
+}
+
+.add-form {
+  margin-bottom: 24px;
+}
+.add-form__grid {
+  display: grid;
+  grid-template-columns: 2fr 1.2fr 1fr 0.8fr auto;
+  gap: 12px;
+  align-items: end;
+}
+.form-error {
+  color: var(--danger);
+  font-size: 14px;
+  margin-top: 8px;
+  min-height: 1em;
+}
+
+.filter {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.filter button {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  padding: 8px 10px;
+  border: 2px solid var(--charcoal);
+  background: #fffaf0;
+  cursor: pointer;
+}
+.filter button.active {
+  background: var(--forest);
+  color: var(--cream);
+}
+
+.inventory {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 14px;
+}
+
+/* RPG slot */
+.slot {
+  position: relative;
+  background: #fffaf0;
+  border: var(--pixel-border);
+  box-shadow: var(--pixel-shadow);
+  padding: 14px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.slot__icon {
+  font-size: 28px;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--charcoal);
+  background: var(--cream-dark);
+}
+.slot__name {
+  font-weight: 700;
+  word-break: keep-all;
+}
+.slot__cat {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: var(--forest);
+  text-transform: uppercase;
+}
+.slot__weight {
+  font-size: 14px;
+  color: var(--charcoal-light);
+}
+.slot__qty {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  background: var(--accent);
+  border: 2px solid var(--charcoal);
+  padding: 3px 5px;
+}
+.slot__del {
+  margin-top: 6px;
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  padding: 6px;
+  background: transparent;
+  border: 2px solid var(--danger);
+  color: var(--danger);
+  cursor: pointer;
+}
+.slot__del:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+@media (max-width: 720px) {
+  .add-form__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .add-form__btn {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,0 +1,26 @@
+:root {
+  /* Palette */
+  --forest: #2f5d3a;
+  --forest-dark: #1f4128;
+  --forest-light: #4f8a5b;
+  --cream: #f5efdc;
+  --cream-dark: #e8dfc4;
+  --charcoal: #2b2b2b;
+  --charcoal-light: #5a5a5a;
+  --accent: #d9a441;
+  --danger: #b5483a;
+
+  /* Typography */
+  --font-pixel: "Press Start 2P", monospace;
+  --font-body: "Pretendard", -apple-system, "Segoe UI", "Noto Sans KR",
+    sans-serif;
+
+  /* Layout */
+  --radius: 8px;
+  --gap: 16px;
+  --max-width: 1080px;
+
+  /* Pixel-style border (no blur, hard edge) */
+  --pixel-border: 3px solid var(--charcoal);
+  --pixel-shadow: 4px 4px 0 var(--charcoal);
+}

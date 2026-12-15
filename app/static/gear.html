@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gear - Trail Pack</title>
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/gear.css" />
+  </head>
+  <body>
+    <header id="site-header" class="site-header"></header>
+
+    <main class="container">
+      <h1 class="page-title">INVENTORY</h1>
+
+      <section class="card weight-bar">
+        <div class="card__label">Pack Weight</div>
+        <div class="weight-bar__row">
+          <span id="total-weight" class="card__value">-</span>
+          <span id="item-count" class="card__sub"></span>
+        </div>
+        <div class="meter"><div id="meter-fill" class="meter__fill"></div></div>
+        <div class="card__sub">기준선 10kg (경량 백패킹 목표)</div>
+      </section>
+
+      <section class="card add-form">
+        <div class="card__label">Add Item</div>
+        <form id="gear-form" class="add-form__grid">
+          <div>
+            <label for="f-name">이름</label>
+            <input id="f-name" required maxlength="60" placeholder="예: 텐트" />
+          </div>
+          <div>
+            <label for="f-category">카테고리</label>
+            <select id="f-category">
+              <option value="shelter">shelter</option>
+              <option value="sleep">sleep</option>
+              <option value="cook">cook</option>
+              <option value="clothes">clothes</option>
+              <option value="water">water</option>
+              <option value="safety">safety</option>
+              <option value="etc">etc</option>
+            </select>
+          </div>
+          <div>
+            <label for="f-weight">무게(g)</label>
+            <input id="f-weight" type="number" min="0" step="1" required />
+          </div>
+          <div>
+            <label for="f-qty">수량</label>
+            <input
+              id="f-qty"
+              type="number"
+              min="1"
+              step="1"
+              value="1"
+              required
+            />
+          </div>
+          <div class="add-form__btn">
+            <button class="btn" type="submit">+ ADD</button>
+          </div>
+        </form>
+        <div id="form-error" class="form-error"></div>
+      </section>
+
+      <section>
+        <div class="filter" id="filter"></div>
+        <div id="inventory" class="inventory"></div>
+      </section>
+    </main>
+
+    <script src="js/common.js"></script>
+    <script src="js/gear.js"></script>
+  </body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Trail Pack - Backpacking Planner</title>
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+  </head>
+  <body>
+    <header id="site-header" class="site-header"></header>
+
+    <main class="container">
+      <h1 class="page-title">BASE CAMP</h1>
+
+      <div class="grid">
+        <div class="card">
+          <div class="card__label">API Status</div>
+          <div id="api-status" class="badge">CHECKING...</div>
+        </div>
+        <div class="card">
+          <div class="card__label">Trips</div>
+          <div id="trip-count" class="card__value">-</div>
+          <div class="card__sub">등록된 여행</div>
+        </div>
+      </div>
+    </main>
+
+    <script src="js/common.js"></script>
+    <script>
+      (async () => {
+        const status = document.getElementById("api-status");
+        try {
+          const trips = await api("/trips");
+          status.textContent = "ONLINE";
+          status.classList.add("badge--ok");
+          document.getElementById("trip-count").textContent = trips.length;
+        } catch (e) {
+          status.textContent = "OFFLINE";
+          status.classList.add("badge--err");
+        }
+      })();
+    </script>
+  </body>
+</html>

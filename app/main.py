@@ -23,6 +23,10 @@ app.include_router(trips.router)
 app.include_router(ai.router)
 app.include_router(checklist.router)
 
-@app.get("/")
+STATIC_DIR = Path(__file__).parent / "static"
+
+@app.get("/", include_in_schema=False)
 def root():
-    return {"status": "ok"}
+    return RedirectResponse("/app/")
+
+app.mount("/app", StaticFiles(directory=STATIC_DIR, html=True), name="static")
