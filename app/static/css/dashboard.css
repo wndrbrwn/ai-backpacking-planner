@@ -1,0 +1,87 @@
+.dash-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.dash-select {
+  min-width: 220px;
+}
+
+.section-label {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--forest);
+  margin: 24px 0 10px;
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: var(--forest);
+  color: var(--cream);
+}
+.hero .card__label {
+  color: var(--accent);
+}
+.hero .card__sub {
+  color: var(--cream-dark);
+}
+.hero__name {
+  font-size: 24px;
+  font-weight: 700;
+}
+.hero__dday {
+  font-family: var(--font-pixel);
+  font-size: 22px;
+  padding: 14px 18px;
+  background: var(--cream);
+  color: var(--forest-dark);
+  border: var(--pixel-border);
+  box-shadow: 4px 4px 0 var(--charcoal);
+}
+
+.dash-two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--gap);
+  margin-top: 24px;
+}
+.dash-two .card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+.dash-two .btn {
+  text-decoration: none;
+  margin-top: 6px;
+}
+
+.meter {
+  width: 100%;
+  height: 18px;
+  border: var(--pixel-border);
+  background: var(--cream-dark);
+}
+.meter__fill {
+  height: 100%;
+  width: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--forest-light) 0 10px,
+    var(--forest) 10px 12px
+  );
+  transition: width 0.3s steps(8);
+}
+.meter__fill.over {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--danger) 0 10px,
+    #8f352b 10px 12px
+  );
+}

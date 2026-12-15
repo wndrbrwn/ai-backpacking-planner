@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quest - Trail Pack</title>
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/quest.css" />
+  </head>
+  <body>
+    <header id="site-header" class="site-header"></header>
+
+    <main class="container">
+      <div class="quest-head">
+        <h1 class="page-title">QUEST LOG</h1>
+        <div class="quest-select">
+          <label for="trip-select">여행 선택</label>
+          <select id="trip-select"></select>
+        </div>
+      </div>
+
+      <div id="no-trip" class="empty" hidden>
+        등록된 여행이 없습니다. <a href="trips.html">TRIPS</a>에서 먼저 여행을
+        만들어 주세요.
+      </div>
+
+      <div id="quest-app" hidden>
+        <section class="card xp">
+          <div class="card__label">Preparation XP</div>
+          <div class="xp__row">
+            <span id="xp-text" class="card__value">0%</span>
+            <span id="xp-sub" class="card__sub"></span>
+          </div>
+          <div class="meter"><div id="xp-fill" class="meter__fill"></div></div>
+          <div id="xp-clear" class="xp__clear" hidden>★ ALL QUESTS CLEAR ★</div>
+        </section>
+
+        <section class="card ai-box">
+          <div class="ai-box__text">
+            <div class="card__label">
+              <span class="pixel-spark"></span> AI Advisor
+            </div>
+            <div class="card__sub">
+              여행 정보와 보유 장비를 바탕으로 준비물 퀘스트를 만듭니다. 다시
+              생성하면 기존 체크리스트가 교체됩니다.
+            </div>
+          </div>
+          <button id="gen-btn" class="btn">GENERATE QUESTS</button>
+        </section>
+        <div id="gen-msg" class="gen-msg"></div>
+
+        <div id="quest-list"></div>
+      </div>
+    </main>
+
+    <script src="js/common.js"></script>
+    <script src="js/quest.js"></script>
+  </body>
+</html>

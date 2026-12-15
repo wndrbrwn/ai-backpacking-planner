@@ -6,40 +6,61 @@
     <title>Trail Pack - Backpacking Planner</title>
     <link rel="stylesheet" href="css/tokens.css" />
     <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
   </head>
   <body>
     <header id="site-header" class="site-header"></header>
 
     <main class="container">
-      <h1 class="page-title">BASE CAMP</h1>
-
-      <div class="grid">
-        <div class="card">
-          <div class="card__label">API Status</div>
-          <div id="api-status" class="badge">CHECKING...</div>
+      <div class="dash-head">
+        <h1 class="page-title">BASE CAMP</h1>
+        <div class="dash-select">
+          <label for="trip-select">여행 선택</label>
+          <select id="trip-select"></select>
         </div>
-        <div class="card">
-          <div class="card__label">Trips</div>
-          <div id="trip-count" class="card__value">-</div>
-          <div class="card__sub">등록된 여행</div>
+      </div>
+
+      <div id="dash-empty" class="empty" hidden>
+        등록된 여행이 없습니다. <a href="trips.html">TRIPS</a>에서 첫 여행을
+        만들어 보세요.
+      </div>
+
+      <div id="dash" hidden>
+        <section class="card hero">
+          <div>
+            <div class="card__label">Next Adventure</div>
+            <div id="hero-name" class="hero__name"></div>
+            <div id="hero-meta" class="card__sub"></div>
+          </div>
+          <div id="hero-dday" class="hero__dday"></div>
+        </section>
+
+        <section>
+          <div class="section-label">Pack Summary</div>
+          <div id="summary" class="grid"></div>
+        </section>
+
+        <div class="dash-two">
+          <section class="card">
+            <div class="card__label">Quest Progress</div>
+            <div id="quest-text" class="card__value">-</div>
+            <div class="meter">
+              <div id="quest-fill" class="meter__fill"></div>
+            </div>
+            <a class="btn" href="quest.html" id="quest-link">OPEN QUEST</a>
+          </section>
+
+          <section class="card">
+            <div class="card__label">Inventory</div>
+            <div id="gear-text" class="card__value">-</div>
+            <div id="gear-sub" class="card__sub"></div>
+            <a class="btn" href="gear.html">OPEN GEAR</a>
+          </section>
         </div>
       </div>
     </main>
 
     <script src="js/common.js"></script>
-    <script>
-      (async () => {
-        const status = document.getElementById("api-status");
-        try {
-          const trips = await api("/trips");
-          status.textContent = "ONLINE";
-          status.classList.add("badge--ok");
-          document.getElementById("trip-count").textContent = trips.length;
-        } catch (e) {
-          status.textContent = "OFFLINE";
-          status.classList.add("badge--err");
-        }
-      })();
-    </script>
+    <script src="js/dashboard.js"></script>
   </body>
 </html>
