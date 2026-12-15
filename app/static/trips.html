@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Trips - Trail Pack</title>
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/trips.css" />
+  </head>
+  <body>
+    <header id="site-header" class="site-header"></header>
+
+    <main class="container">
+      <h1 class="page-title">TRIPS</h1>
+
+      <section class="card add-form">
+        <div class="card__label">New Trip</div>
+        <form id="trip-form" class="trip-form">
+          <div class="trip-form__wide">
+            <label for="t-name">여행 이름</label>
+            <input
+              id="t-name"
+              required
+              maxlength="80"
+              placeholder="예: 소백산 1박 2일"
+            />
+          </div>
+          <div>
+            <label for="t-start">출발일</label>
+            <input id="t-start" type="date" required />
+          </div>
+          <div>
+            <label for="t-end">도착일</label>
+            <input id="t-end" type="date" required />
+          </div>
+          <div class="trip-form__wide">
+            <label for="t-water">수원</label>
+            <input
+              id="t-water"
+              maxlength="80"
+              placeholder="예: 비로봉 대피소 샘터"
+            />
+          </div>
+          <div class="trip-form__full">
+            <label for="t-course">코스 (줄바꿈 또는 → 로 구분)</label>
+            <textarea
+              id="t-course"
+              rows="4"
+              placeholder="죽령 → 제2연화봉 → 비로봉 → 어의곡"
+            ></textarea>
+          </div>
+          <div class="trip-form__full">
+            <button class="btn" type="submit">+ NEW TRIP</button>
+          </div>
+        </form>
+        <div id="form-error" class="form-error"></div>
+      </section>
+
+      <div class="trips-layout">
+        <section>
+          <div class="card__label">Trip List</div>
+          <div id="trip-list" class="trip-list"></div>
+        </section>
+
+        <section id="detail" class="detail"></section>
+      </div>
+    </main>
+
+    <script src="js/common.js"></script>
+    <script src="js/trips.js"></script>
+  </body>
+</html>

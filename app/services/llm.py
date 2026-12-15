@@ -21,8 +21,21 @@ def chat(messages: list[dict], temperature: float = 0.3) -> str:
                 timeout=60,
             )
             resp.raise_for_status()
-            return resp.json()["choices"][0]["message"]["content"]
-        except (httpx.HTTPError, KeyError, IndexError) as e:
+
+            data = resp.json()
+            choice = data["choices"][0]
+            content = choice["message"].get("content")
+
+            if not isinstance(content, str) or not content.strip():
+                errors.append(
+                    f"{model}: 응답 content가 비어 있습니다 "
+                    f"(finish_reason={choice.get('finish_reason')})"
+                )
+                continue
+
+            return content
+
+        except (httpx.HTTPError, KeyError, IndexError, TypeError, ValueError) as e:
             errors.append(f"{model}: {e}")
 
     raise LLMError("모든 모델 호출 실패 → " + " | ".join(errors))

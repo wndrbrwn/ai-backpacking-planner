@@ -1,5 +1,6 @@
 from pydantic import BaseModel, Field
 from typing import Literal
+from datetime import date
 
 class GearCreate(BaseModel):
     name: str = Field(min_length=1)
@@ -28,15 +29,23 @@ class WeightSummary(BaseModel):
 class TripCreate(BaseModel):
     name: str = Field(min_length=1)
     course: str = ""
-    days: int = Field(ge=1, le=30)
+
+    start_date: date | None = None
+    end_date: date | None = None
+
+    days: int | None = Field(default=None, ge=1, le=30)
     people: int = Field(default=1, ge=1)
-    season: Literal["spring", "summer", "autumn", "winter"]
-    water_sources: str = ""  # 예: "1일차 중간 계곡, 야영지 근처 샘"
+    season: Literal["spring", "summer", "autumn", "winter"] | None = None
+    water_sources: str = ""
 
 
 class TripUpdate(BaseModel):
     name: str | None = None
     course: str | None = None
+
+    start_date: date | None = None
+    end_date: date | None = None
+
     days: int | None = Field(default=None, ge=1, le=30)
     people: int | None = Field(default=None, ge=1)
     season: Literal["spring", "summer", "autumn", "winter"] | None = None

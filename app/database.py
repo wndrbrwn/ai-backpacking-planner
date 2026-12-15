@@ -36,9 +36,23 @@ def init_db():
             days INTEGER NOT NULL,
             people INTEGER NOT NULL DEFAULT 1,
             season TEXT NOT NULL,
+            start_date TEXT,
+            end_date TEXT
             water_sources TEXT NOT NULL DEFAULT ''
         )
         """
     )
+
+    columns = {
+        row[1]
+        for row in conn.execute("PRAGMA table_info(trips)").fetchall()
+    }
+
+    if "start_date" not in columns:
+        conn.execute("ALTER TABLE trips ADD COLUMN start_date TEXT")
+
+    if "end_date" not in columns:
+        conn.execute("ALTER TABLE trips ADD COLUMN end_date TEXT")
+    
     conn.commit()
     conn.close()
