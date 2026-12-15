@@ -93,7 +93,7 @@ function renderInventory() {
       const cat = i[FIELD.category];
       const qty = i[FIELD.qty] || 1;
       return `
-        <div class="slot">
+        <div class="slot" data-id="${i[FIELD.id]}">
           ${qty > 1 ? `<span class="slot__qty">x${qty}</span>` : ""}
           <div class="slot__icon">${ICONS[cat] || ICONS.etc}</div>
           <div class="slot__name">${escapeHtml(i[FIELD.name])}</div>
@@ -108,6 +108,16 @@ function renderInventory() {
     .querySelectorAll(".slot__del")
     .forEach((b) => {
       b.onclick = () => removeItem(b.dataset.id);
+    });
+
+  $("inventory")
+    .querySelectorAll(".slot")
+    .forEach((slot) => {
+      const item = list.find((i) => String(i[FIELD.id]) === slot.dataset.id);
+
+      if (item) {
+        slot.append(makeEditButton("gear", item));
+      }
     });
 }
 

@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="css/tokens.css" />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/gear.css" />
+    <link rel="stylesheet" href="css/dialog.css" />
   </head>
   <body>
     <header id="site-header" class="site-header"></header>
@@ -64,7 +65,10 @@
         </form>
         <div id="form-error" class="form-error"></div>
       </section>
-
+      <section class="weight-chart-wrap pixel-card">
+        <h2>WEIGHT BY CATEGORY</h2>
+        <div id="weight-chart"></div>
+      </section>
       <section>
         <div class="filter" id="filter"></div>
         <div id="inventory" class="inventory"></div>
@@ -72,6 +76,9 @@
     </main>
 
     <script src="js/common.js"></script>
+    <script src="js/edit-dialog.js"></script>
+    <script src="js/edit-actions.js"></script>
+    <script src="js/gear-chart.js"></script>
     <script src="js/gear.js"></script>
   </body>
 </html>
