@@ -1,0 +1,115 @@
+.meal-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  align-items: end;
+  padding: 16px;
+}
+.meal-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+}
+.meal-form input,
+.meal-form select {
+  padding: 8px;
+  border: 2px solid var(--charcoal, #2b2b2b);
+  background: #fff;
+  font: inherit;
+}
+.meal-form .check {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.status {
+  min-height: 1.4em;
+  margin: 12px 0;
+}
+.status.error {
+  color: #a33;
+}
+
+.meal-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.meal-stat {
+  border: 2px solid var(--charcoal, #2b2b2b);
+  background: var(--cream, #f4ecd8);
+  padding: 12px;
+  text-align: center;
+}
+.meal-stat .label {
+  font-family: "Press Start 2P", monospace;
+  font-size: 9px;
+  color: var(--forest, #2f5d3a);
+  display: block;
+  margin-bottom: 8px;
+}
+.meal-stat .value {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.meal-menu {
+  display: grid;
+  gap: 12px;
+}
+.meal-day {
+  border: 2px solid var(--charcoal, #2b2b2b);
+  background: #fff;
+  box-shadow: 4px 4px 0 var(--charcoal, #2b2b2b);
+}
+.meal-day h3 {
+  margin: 0;
+  padding: 8px 12px;
+  background: var(--forest, #2f5d3a);
+  color: var(--cream, #f4ecd8);
+  font-family: "Press Start 2P", monospace;
+  font-size: 11px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.meal-day dl {
+  margin: 0;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 6px 12px;
+}
+.meal-day dt {
+  font-weight: 700;
+  color: var(--forest, #2f5d3a);
+}
+.meal-day dd {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.meal-extra {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+.meal-extra .box {
+  border: 2px solid var(--charcoal, #2b2b2b);
+  background: var(--cream, #f4ecd8);
+  padding: 12px;
+}
+.meal-extra h4 {
+  margin: 0 0 8px;
+  font-family: "Press Start 2P", monospace;
+  font-size: 10px;
+}
+.meal-extra ul {
+  margin: 0;
+  padding-left: 18px;
+  line-height: 1.6;
+}

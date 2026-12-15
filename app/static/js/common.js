@@ -2,6 +2,7 @@ const NAV_ITEMS = [
   { href: "index.html", label: "BASE" },
   { href: "trips.html", label: "TRIPS" },
   { href: "gear.html", label: "GEAR" },
+  { href: "meal.html", label: "MEAL" },
   { href: "quest.html", label: "QUEST" },
 ];
 

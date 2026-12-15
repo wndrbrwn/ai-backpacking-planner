@@ -4,7 +4,7 @@ from fastapi import FastAPI
 from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from app.database import init_db, get_connection
-from app.routers import ai, gear, trips, checklist
+from app.routers import ai, gear, trips, checklist, meal
 from app.services import checklist_store
 
 @asynccontextmanager
@@ -22,6 +22,7 @@ app.include_router(gear.router)
 app.include_router(trips.router)
 app.include_router(ai.router)
 app.include_router(checklist.router)
+app.include_router(meal.router)
 
 STATIC_DIR = Path(__file__).parent / "static"
 
