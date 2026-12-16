@@ -152,7 +152,7 @@ async function selectTrip(id) {
       </div>`;
 
   $("del-trip").onclick = () => removeTrip(id);
-  $("del-trip").after(makeEditButton("trip", t));
+  $("del-trip").parentElement.prepend(makeEditButton("trip", t));
   loadSummary(id);
 }
 

@@ -15,20 +15,22 @@
       <h1 class="pixel-title">MEAL PLAN</h1>
 
       <section class="meal-form pixel-card">
-        <label
-          >여행
+        <h2 class="meal-form-title">GENERATE MEAL PLAN</h2>
+
+        <label>
+          여행
           <select id="trip"></select>
         </label>
-        <label
-          >일수
+        <label>
+          일수
           <input id="days" type="number" min="1" max="14" value="2" />
         </label>
-        <label
-          >인원
+        <label>
+          인원
           <input id="people" type="number" min="1" max="6" value="1" />
         </label>
-        <label
-          >1일 열량(kcal)
+        <label>
+          1일 열량(kcal)
           <input
             id="kcal"
             type="number"
@@ -38,12 +40,12 @@
             value="2800"
           />
         </label>
-        <label
-          >스타일
+        <label>
+          스타일
           <input id="style" type="text" value="가벼운 조리" maxlength="100" />
         </label>
-        <label
-          >피할 음식
+        <label>
+          피할 음식
           <input
             id="avoid"
             type="text"
@@ -51,10 +53,13 @@
             maxlength="200"
           />
         </label>
-        <label class="check"
-          ><input id="stove" type="checkbox" checked /> 버너 사용</label
-        >
-        <button id="generate" class="pixel-btn">MEAL 생성</button>
+
+        <div class="meal-form-footer">
+          <label class="check">
+            <input id="stove" type="checkbox" checked /> 버너 사용
+          </label>
+          <button id="generate" class="pixel-btn">+ GENERATE MEAL</button>
+        </div>
       </section>
 
       <p id="status" class="status" role="status"></p>

@@ -3,7 +3,6 @@
   const F = { id: "id", name: "name", start: "start_date", end: "end_date" };
 
   const $ = (s) => document.querySelector(s);
-  const KEY = (id) => `meal:${id}`;
 
   function el(tag, cls, text) {
     const n = document.createElement(tag);
@@ -40,18 +39,44 @@
     onTripChange();
   }
 
-  function onTripChange() {
+  async function onTripChange() {
     const t = trips.find((x) => String(x[F.id]) === $("#trip").value);
-    if (t) {
-      const d = daysBetween(t[F.start], t[F.end]);
-      if (d) $("#days").value = d;
-      const saved = localStorage.getItem(KEY(t[F.id]));
-      if (saved) {
-        try {
-          render(JSON.parse(saved));
-          setStatus("저장된 식단을 불러왔습니다.");
-        } catch {}
+
+    $("#summary").replaceChildren();
+    $("#menu").replaceChildren();
+    $("#extra").replaceChildren();
+
+    if (!t) {
+      setStatus("여행을 선택하면 식단을 저장하고 불러올 수 있습니다.");
+      return;
+    }
+
+    const d = Number(t.days) || daysBetween(t[F.start], t[F.end]);
+
+    if (d) $("#days").value = Math.min(d, 14);
+    if ($("#people")) $("#people").value = t.people || 1;
+
+    setStatus("저장된 식단을 확인하는 중...");
+
+    try {
+      const res = await fetch(`/ai/meal-plan/${t[F.id]}`);
+      const data = await res.json();
+
+      if ($("#trip").value !== String(t[F.id])) return;
+
+      if (res.status === 404) {
+        setStatus("이 여행에 저장된 식단이 없습니다.");
+        return;
       }
+
+      if (!res.ok) {
+        throw new Error(data.detail || "식단 조회 실패");
+      }
+
+      render(data);
+      setStatus("저장된 식단을 불러왔습니다.");
+    } catch (e) {
+      setStatus(e.message, true);
     }
   }
 
@@ -116,9 +141,11 @@
 
   async function generate() {
     const btn = $("#generate");
+    const tid = $("#trip").value;
     btn.disabled = true;
     setStatus("식단을 만드는 중... (최대 1분)");
     const body = {
+      trip_id: tid ? Number(tid) : null,
       days: Number($("#days").value),
       people: Number($("#people").value),
       daily_kcal: Number($("#kcal").value),
@@ -138,9 +165,11 @@
           typeof data.detail === "string" ? data.detail : "입력값을 확인하세요."
         );
       render(data);
-      const tid = $("#trip").value;
-      if (tid) localStorage.setItem(KEY(tid), JSON.stringify(data));
-      setStatus("완료!");
+      if (tid) {
+        setStatus("완료! 여행에 식단을 저장했습니다.");
+      } else {
+        setStatus("완료! 여행을 선택하지 않아 저장하지 않았습니다.");
+      }
     } catch (e) {
       setStatus(e.message, true);
     } finally {

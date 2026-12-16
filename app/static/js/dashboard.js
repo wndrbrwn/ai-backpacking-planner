@@ -19,6 +19,7 @@ let trips = [];
 
 function fmtValue(key, v) {
   if (typeof v !== "number") return escapeHtml(v);
+  if (key === "total_kg") return `${v} kg`;
   if (key.endsWith("_g"))
     return v >= 1000 ? `${(v / 1000).toFixed(2)} kg` : `${v} g`;
   if (key.endsWith("kcal")) return `${v.toLocaleString()} kcal`;
@@ -97,7 +98,9 @@ async function loadSummary(id) {
     const data = await api(`/trips/${id}/pack-summary`);
     if (Number($("trip-select").value) !== id) return;
     const cards = Object.entries(data)
-      .filter(([, v]) => v === null || typeof v !== "object")
+      .filter(
+        ([k, v]) => (v === null || typeof v !== "object") && k !== "total_g"
+      )
       .map(
         ([k, v]) => `
         <div class="card">

@@ -1,8 +1,9 @@
 import json
 import os
-
+import sqlite3
 import httpx
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Depends
+from app.database import get_connection
 from pydantic import BaseModel, Field
 
 router = APIRouter(prefix="/ai", tags=["ai-meal"])
@@ -21,6 +22,7 @@ class MealRequest(BaseModel):
     style: str = Field("가벼운 조리", max_length=100)
     avoid: str = Field("", max_length=200)
     use_stove: bool = True
+    trip_id: int | None = Field(default=None, ge=1)
 
 
 def calc_food_plan(days: int, people: int, daily_kcal: int) -> dict:
@@ -71,20 +73,49 @@ def parse_menu(text: str) -> dict:
 
 
 @router.post("/meal-plan")
-def create_meal_plan(req: MealRequest):
+def create_meal_plan(
+    req: MealRequest,
+    conn: sqlite3.Connection = Depends(get_connection),
+):
+    # 여행을 선택했다면 실제 여행 정보를 기준으로 일수와 인원을 결정
+    if req.trip_id is not None:
+        trip = conn.execute(
+            "SELECT * FROM trips WHERE id = ?", (req.trip_id,)
+        ).fetchone()
+
+        if trip is None:
+            raise HTTPException(404, "여행을 찾을 수 없습니다.")
+
+        if trip["days"] > 14:
+            raise HTTPException(422, "Meal 식단 생성은 최대 14일까지 지원합니다.")
+
+        if trip["people"] > 6:
+            raise HTTPException(422, "Meal 식단 생성은 최대 6명까지 지원합니다.")
+
+        req = req.model_copy(
+            update={
+                "days": trip["days"],
+                "people": trip["people"],
+            }
+        )
+
     key = os.getenv(API_KEY_ENV)
-    model = os.getenv(MODEL_ENV)
+    model = os.getenv(MODEL_ENV, "").split(",")[0].strip()
+
     if not key or not model:
         raise HTTPException(500, "OpenRouter 환경변수가 설정되지 않았습니다.")
 
     plan = calc_food_plan(req.days, req.people, req.daily_kcal)
+
     try:
         res = httpx.post(
             OPENROUTER_URL,
             headers={"Authorization": f"Bearer {key}"},
             json={
                 "model": model,
-                "messages": [{"role": "user", "content": build_prompt(req, plan)}],
+                "messages": [
+                    {"role": "user", "content": build_prompt(req, plan)}
+                ],
                 "temperature": 0.6,
             },
             timeout=60,
@@ -94,13 +125,65 @@ def create_meal_plan(req: MealRequest):
 
     if res.status_code == 429:
         raise HTTPException(503, "AI 요청이 몰렸습니다. 잠시 후 다시 시도하세요.")
+
     if res.status_code != 200:
         raise HTTPException(502, f"AI 응답 오류({res.status_code})")
 
     try:
         content = res.json()["choices"][0]["message"]["content"]
+        if not isinstance(content, str):
+            raise ValueError("AI 응답이 비어 있습니다.")
         menu = parse_menu(content)
-    except (KeyError, IndexError, ValueError, json.JSONDecodeError):
+    except (KeyError, IndexError, TypeError, ValueError, json.JSONDecodeError):
         raise HTTPException(502, "AI 응답 형식이 올바르지 않습니다. 다시 시도하세요.")
 
+    # 선택한 여행이 있을 때만 DB에 저장
+    if req.trip_id is not None:
+        conn.execute(
+            """
+            INSERT INTO trip_meal_plans (
+                trip_id,
+                plan_json,
+                menu_json,
+                food_g_per_person_total,
+                food_g_all
+            )
+            VALUES (?, ?, ?, ?, ?)
+            ON CONFLICT(trip_id) DO UPDATE SET
+                plan_json = excluded.plan_json,
+                menu_json = excluded.menu_json,
+                food_g_per_person_total = excluded.food_g_per_person_total,
+                food_g_all = excluded.food_g_all,
+                updated_at = CURRENT_TIMESTAMP
+            """,
+            (
+                req.trip_id,
+                json.dumps(plan, ensure_ascii=False),
+                json.dumps(menu, ensure_ascii=False),
+                plan["food_g_per_person_total"],
+                plan["food_g_all"],
+            ),
+        )
+        conn.commit()
+
     return {"plan": plan, "menu": menu}
+
+
+@router.get("/meal-plan/{trip_id}")
+def get_saved_meal_plan(
+    trip_id: int,
+    conn: sqlite3.Connection = Depends(get_connection),
+):
+    row = conn.execute(
+        "SELECT plan_json, menu_json FROM trip_meal_plans WHERE trip_id = ?",
+        (trip_id,),
+    ).fetchone()
+
+    if row is None:
+        raise HTTPException(404, "저장된 식단이 없습니다.")
+
+    return {
+        "trip_id": trip_id,
+        "plan": json.loads(row["plan_json"]),
+        "menu": json.loads(row["menu_json"]),
+    }

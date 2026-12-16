@@ -181,9 +181,18 @@ def trip_pack_summary(
     gear_rows = [dict(r) for r in conn.execute("SELECT * FROM gear").fetchall()]
     gear_g = total_weight(gear_rows)
 
-    food = food_plan(row["days"], row["people"], row["season"], emergency_days)
-    food_g = food["per_person_per_day_g"] * food["planned_days"]  # 1인분
+    saved_meal = conn.execute(
+        "SELECT food_g_per_person_total FROM trip_meal_plans WHERE trip_id = ?",
+        (trip_id,),
+    ).fetchone()
 
+    if saved_meal:
+        food_g = saved_meal["food_g_per_person_total"]
+    else:
+        food = food_plan(
+            row["days"], row["people"], row["season"], emergency_days
+        )
+        food_g = food["per_person_per_day_g"] * food["planned_days"]
     has_source = bool(row["water_sources"].strip())
     water = water_plan(row["days"], row["people"], row["season"], has_source)
     water_g = round(water["carry_l_per_person"] * 1000)  # 1인분

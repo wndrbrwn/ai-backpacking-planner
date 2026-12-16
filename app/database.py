@@ -43,6 +43,20 @@ def init_db():
         """
     )
 
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS trip_meal_plans (
+            trip_id INTEGER PRIMARY KEY,
+            plan_json TEXT NOT NULL,
+            menu_json TEXT NOT NULL,
+            food_g_per_person_total INTEGER NOT NULL,
+            food_g_all INTEGER NOT NULL,
+            updated_at TEXT DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (trip_id) REFERENCES trips(id) ON DELETE CASCADE
+        )
+        """
+    )
+
     columns = {
         row[1]
         for row in conn.execute("PRAGMA table_info(trips)").fetchall()

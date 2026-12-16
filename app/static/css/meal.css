@@ -1,27 +1,102 @@
+/* 상단 MEAL PLAN 제목 픽셀 폰트 적용 */
+.container > h1 {
+  font-family: "Press Start 2P", monospace;
+  font-size: 20px;
+  color: var(--charcoal, #2b2b2b);
+  margin-bottom: 20px;
+}
+
+/* INVENTORY와 동일한 레트로 카드 박스 적용 */
 .meal-form {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 12px;
-  align-items: end;
-  padding: 16px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding: 20px;
+  border: 2px solid var(--charcoal, #2b2b2b);
+  background: var(--cream, #f4ecd8);
+  box-shadow: 4px 4px 0 var(--charcoal, #2b2b2b);
 }
+
+/* 카드 내부 소제목 (ADD ITEM과 통일) */
+.meal-form-title {
+  grid-column: 1 / -1;
+  margin: 0 0 4px 0;
+  font-family: "Press Start 2P", monospace;
+  font-size: 11px;
+  color: var(--forest, #2f5d3a);
+}
+
 .meal-form label {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  font-size: 14px;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--charcoal, #2b2b2b);
 }
+
 .meal-form input,
 .meal-form select {
-  padding: 8px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
   border: 2px solid var(--charcoal, #2b2b2b);
   background: #fff;
   font: inherit;
 }
+
+/* 하단 체크박스 & 생성 버튼 영역 */
+.meal-form-footer {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 2px dashed rgba(43, 43, 43, 0.2);
+}
+
 .meal-form .check {
   flex-direction: row;
   align-items: center;
   gap: 8px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.meal-form .check input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--forest, #2f5d3a);
+}
+
+/* + ADD 버튼과 동일한 짙은 녹색 픽셀 버튼 */
+#generate {
+  padding: 10px 18px;
+  border: 2px solid var(--charcoal, #2b2b2b);
+  background: var(--forest, #2f5d3a);
+  color: var(--cream, #f4ecd8);
+  font-family: "Press Start 2P", monospace;
+  font-size: 11px;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--charcoal, #2b2b2b);
+}
+
+#generate:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+#generate:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* 화면이 좁아질 때 모바일/반창 대응 */
+@media (max-width: 640px) {
+  .meal-form {
+    grid-template-columns: 1fr;
+  }
 }
 
 .status {
