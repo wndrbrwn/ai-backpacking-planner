@@ -33,7 +33,7 @@ class TripCreate(BaseModel):
     start_date: date | None = None
     end_date: date | None = None
 
-    days: int | None = Field(default=None, ge=1, le=30)
+    days: int | None = Field(default=None, ge=1, le=365)
     people: int = Field(default=1, ge=1)
     season: Literal["spring", "summer", "autumn", "winter"] | None = None
     water_sources: str = ""
@@ -46,7 +46,7 @@ class TripUpdate(BaseModel):
     start_date: date | None = None
     end_date: date | None = None
 
-    days: int | None = Field(default=None, ge=1, le=30)
+    days: int | None = Field(default=None, ge=1, le=365)
     people: int | None = Field(default=None, ge=1)
     season: Literal["spring", "summer", "autumn", "winter"] | None = None
     water_sources: str | None = None
