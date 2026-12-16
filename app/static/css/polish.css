@@ -1,0 +1,71 @@
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  overflow-wrap: anywhere;
+}
+img,
+svg {
+  max-width: 100%;
+}
+
+/* 키보드 접근성 */
+:focus-visible {
+  outline: 3px solid var(--forest, #2f5d3a);
+  outline-offset: 2px;
+}
+
+/* 터치 영역 */
+button,
+.pixel-btn,
+select,
+input:not([type="checkbox"]) {
+  min-height: 40px;
+}
+
+/* 빈 상태: 컨테이너에 data-empty="문구"를 달면 비었을 때만 표시 */
+[data-empty]:empty::before {
+  content: attr(data-empty);
+  display: block;
+  padding: 24px;
+  text-align: center;
+  color: #555;
+  background: var(--cream, #f4ecd8);
+  border: 2px dashed var(--charcoal, #2b2b2b);
+}
+
+/* 모바일 */
+@media (max-width: 640px) {
+  header nav {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  header nav a {
+    padding: 8px 10px;
+    font-size: 10px;
+  }
+  .container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .pixel-title {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .edit-dialog {
+    padding: 16px;
+  }
+  .meal-day dl {
+    grid-template-columns: 52px 1fr;
+  }
+}
+
+/* 움직임 줄이기 설정 존중 */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
