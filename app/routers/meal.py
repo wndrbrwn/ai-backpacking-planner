@@ -1,18 +1,12 @@
 import json
-import os
 import sqlite3
-import httpx
 from fastapi import APIRouter, HTTPException, Depends
 from app.database import get_connection
 from pydantic import BaseModel, Field
+from app.services.food import EMERGENCY_DAYS, KCAL_PER_G
+from app.services.llm import LLMError, chat
 
 router = APIRouter(prefix="/ai", tags=["ai-meal"])
-
-OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
-API_KEY_ENV = "OPENROUTER_API_KEY"
-MODEL_ENV = "OPENROUTER_MODELS"
-
-KCAL_PER_G = 4.0  # 동결건조/에너지바 등 백패킹 식량 평균 열량 밀도 가정
 
 
 class MealRequest(BaseModel):
@@ -26,14 +20,16 @@ class MealRequest(BaseModel):
 
 
 def calc_food_plan(days: int, people: int, daily_kcal: int) -> dict:
-    """순수 Python 계산: 총 열량과 식량 무게 목표."""
+    """순수 Python 계산: 총 열량과 식량 무게 목표. 총량에는 예비 식량이 포함된다."""
+    planned_days = days + EMERGENCY_DAYS
     per_person_day_g = round(daily_kcal / KCAL_PER_G)
-    per_person_total_g = per_person_day_g * days
+    per_person_total_g = per_person_day_g * planned_days
     return {
         "days": days,
+        "planned_days": planned_days,
         "people": people,
         "daily_kcal": daily_kcal,
-        "total_kcal": daily_kcal * days * people,
+        "total_kcal": daily_kcal * planned_days * people,
         "food_g_per_person_per_day": per_person_day_g,
         "food_g_per_person_total": per_person_total_g,
         "food_g_all": per_person_total_g * people,
@@ -46,6 +42,7 @@ def build_prompt(req: MealRequest, plan: dict) -> str:
 - 인원: {req.people}명
 - 1인 1일 목표 열량: {req.daily_kcal}kcal
 - 1인 1일 식량 무게 목표: 약 {plan['food_g_per_person_per_day']}g (가볍고 열량 밀도 높게)
+- 예비 식량: shopping_list에 {EMERGENCY_DAYS}일치를 추가로 포함 (days 식단에는 넣지 않음)
 - 스타일: {req.style}
 - 못 먹는 음식/피할 것: {req.avoid or '없음'}
 - 조리: {stove}
@@ -70,6 +67,23 @@ def parse_menu(text: str) -> dict:
     data.setdefault("shopping_list", [])
     data.setdefault("tips", [])
     return data
+
+
+def generate_menu(prompt: str, retries: int = 2) -> dict:
+    messages = [{"role": "user", "content": prompt}]
+    for _ in range(retries + 1):
+        raw = chat(messages, temperature=0.6)
+        try:
+            return parse_menu(raw)
+        except ValueError:
+            messages = messages + [
+                {"role": "assistant", "content": raw},
+                {
+                    "role": "user",
+                    "content": "JSON 형식이 올바르지 않습니다. 설명 없이 지정한 JSON만 다시 출력하세요.",
+                },
+            ]
+    raise LLMError("AI 응답 형식이 올바르지 않습니다. 다시 시도하세요.")
 
 
 @router.post("/meal-plan")
@@ -99,43 +113,12 @@ def create_meal_plan(
             }
         )
 
-    key = os.getenv(API_KEY_ENV)
-    model = os.getenv(MODEL_ENV, "").split(",")[0].strip()
-
-    if not key or not model:
-        raise HTTPException(500, "OpenRouter 환경변수가 설정되지 않았습니다.")
-
     plan = calc_food_plan(req.days, req.people, req.daily_kcal)
 
     try:
-        res = httpx.post(
-            OPENROUTER_URL,
-            headers={"Authorization": f"Bearer {key}"},
-            json={
-                "model": model,
-                "messages": [
-                    {"role": "user", "content": build_prompt(req, plan)}
-                ],
-                "temperature": 0.6,
-            },
-            timeout=60,
-        )
-    except httpx.HTTPError:
-        raise HTTPException(503, "AI 서버에 연결하지 못했습니다.")
-
-    if res.status_code == 429:
-        raise HTTPException(503, "AI 요청이 몰렸습니다. 잠시 후 다시 시도하세요.")
-
-    if res.status_code != 200:
-        raise HTTPException(502, f"AI 응답 오류({res.status_code})")
-
-    try:
-        content = res.json()["choices"][0]["message"]["content"]
-        if not isinstance(content, str):
-            raise ValueError("AI 응답이 비어 있습니다.")
-        menu = parse_menu(content)
-    except (KeyError, IndexError, TypeError, ValueError, json.JSONDecodeError):
-        raise HTTPException(502, "AI 응답 형식이 올바르지 않습니다. 다시 시도하세요.")
+        menu = generate_menu(build_prompt(req, plan))
+    except LLMError as e:
+        raise HTTPException(502, str(e))
 
     # 선택한 여행이 있을 때만 DB에 저장
     if req.trip_id is not None:

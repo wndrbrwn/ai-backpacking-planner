@@ -1,5 +1,4 @@
 import sqlite3
-from contextlib import contextmanager
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 
@@ -40,15 +39,8 @@ def trip_checklist(trip_id: int, conn: sqlite3.Connection = Depends(get_connecti
 
         items = [item.model_dump() for item in result.missing_items]
 
-        conn = get_connection()
-        try:
-            with contextmanager(get_connection)() as conn:
-                checklist_store.replace_items(conn, trip_id, items)
-                saved = checklist_store.list_items(conn, trip_id)
-                prog = checklist_store.progress(conn, trip_id)
-
-        finally:
-            conn.close()
+        saved = checklist_store.replace_items(conn, trip_id, items)
+        prog = checklist_store.progress(conn, trip_id)
 
         return {
             "trip_id": trip_id,

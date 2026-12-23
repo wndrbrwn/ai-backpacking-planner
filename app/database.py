@@ -37,7 +37,7 @@ def init_db():
             people INTEGER NOT NULL DEFAULT 1,
             season TEXT NOT NULL,
             start_date TEXT,
-            end_date TEXT
+            end_date TEXT,
             water_sources TEXT NOT NULL DEFAULT ''
         )
         """

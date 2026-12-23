@@ -97,10 +97,13 @@
 
   function render({ plan, menu }) {
     const sum = $("#summary");
+    // 예전에 저장된 식단에는 planned_days가 없다
+    const spare = (plan.planned_days ?? plan.days) - plan.days;
+    const spareNote = spare > 0 ? ` (+${spare} DAY)` : "";
     sum.replaceChildren(
-      stat("TOTAL KCAL", plan.total_kcal.toLocaleString()),
+      stat(`TOTAL KCAL${spareNote}`, plan.total_kcal.toLocaleString()),
       stat("FOOD / DAY", `${plan.food_g_per_person_per_day} g`),
-      stat("FOOD TOTAL", `${(plan.food_g_all / 1000).toFixed(1)} kg`)
+      stat(`FOOD TOTAL${spareNote}`, `${(plan.food_g_all / 1000).toFixed(1)} kg`)
     );
 
     const m = $("#menu");
@@ -143,7 +146,7 @@
     const btn = $("#generate");
     const tid = $("#trip").value;
     btn.disabled = true;
-    setStatus("식단을 만드는 중... (최대 1분)");
+    setStatus("식단을 만드는 중입니다. 모델 상태에 따라 몇 분까지 걸릴 수 있어요.");
     const body = {
       trip_id: tid ? Number(tid) : null,
       days: Number($("#days").value),
