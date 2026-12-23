@@ -1,6 +1,7 @@
 import pytest
 
-from app.services.ai_checklist import build_messages, extract_json
+from app.services import ai_checklist
+from app.services.ai_checklist import build_messages, extract_json, generate_checklist
 
 
 def test_extract_plain_json():
@@ -26,3 +27,21 @@ def test_build_messages_contains_gear():
     msgs = build_messages(ctx)
     assert msgs[0]["role"] == "system"
     assert "텐트" in msgs[1]["content"]
+
+
+def test_empty_list_is_retried_with_feedback(monkeypatch):
+    replies = iter([
+        '{"summary": "", "missing_items": []}',
+        '{"summary": "", "missing_items": [{"name": "헤드램프", "category": "조명",'
+        ' "reason": "야간", "priority": "essential"}]}',
+    ])
+    sent = []
+
+    def fake_chat(messages):
+        sent.append(messages)
+        return next(replies)
+
+    monkeypatch.setattr(ai_checklist, "chat", fake_chat)
+    result = generate_checklist({})
+    assert [i.name for i in result.missing_items] == ["헤드램프"]
+    assert "비어 있습니다" in sent[1][-1]["content"]

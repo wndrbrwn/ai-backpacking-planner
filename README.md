@@ -34,8 +34,8 @@ Python · FastAPI · SQLite · Pydantic · httpx · OpenRouter (LLM) · pytest �
 ## Getting started
 
 ```bash
-git clone <your-repo-url>
-cd <repo>
+git clone https://github.com/wndrbrwn/ai-backpacking-planner.git
+cd ai-backpacking-planner
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ```

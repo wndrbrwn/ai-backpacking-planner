@@ -141,7 +141,7 @@ async function generate() {
   btn.textContent = "GENERATING...";
   msg.classList.remove("err");
   msg.textContent =
-    "AI가 준비물을 정리하는 중입니다. 최대 30초 정도 걸릴 수 있어요.";
+    "AI가 준비물을 정리하는 중입니다. 모델 상태에 따라 몇 분까지 걸릴 수 있어요.";
   try {
     await api(`/ai/trips/${tripId}/checklist`, { method: "POST" });
     await loadChecklist();

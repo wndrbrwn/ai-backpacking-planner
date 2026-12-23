@@ -47,20 +47,34 @@ def extract_json(text: str) -> dict:
     return json.loads(text[start : end + 1])
 
 
+class EmptyChecklistError(ValueError):
+    """형식은 맞지만 저장할 추천 항목이 하나도 없는 응답."""
+
+
+def parse_checklist(text: str) -> AIChecklist:
+    result = AIChecklist(**extract_json(text))
+    # 이름이 빈 항목은 저장되지 않으므로 빈 목록과 똑같이 취급한다
+    result.missing_items = [i for i in result.missing_items if i.name.strip()]
+    if not result.missing_items:
+        raise EmptyChecklistError("추천 항목이 비어 있습니다")
+    return result
+
+
 def generate_checklist(ctx: dict, retries: int = 2) -> AIChecklist:
     messages = build_messages(ctx)
     last_error = ""
     for _ in range(retries + 1):
         raw = chat(messages)
         try:
-            return AIChecklist(**extract_json(raw))
+            return parse_checklist(raw)
+        except EmptyChecklistError as e:
+            last_error = str(e)
+            feedback = "추천 항목이 비어 있습니다. missing_items에 준비물을 1개 이상 넣어 지정한 JSON만 다시 출력하세요."
         except (ValueError, ValidationError) as e:
             last_error = str(e)
-            messages = messages + [
-                {"role": "assistant", "content": raw},
-                {
-                    "role": "user",
-                    "content": "JSON 형식이 올바르지 않습니다. 설명 없이 지정한 JSON만 다시 출력하세요.",
-                },
-            ]
-    raise LLMError(f"AI 응답 파싱 실패: {last_error}")
+            feedback = "JSON 형식이 올바르지 않습니다. 설명 없이 지정한 JSON만 다시 출력하세요."
+        messages = messages + [
+            {"role": "assistant", "content": raw},
+            {"role": "user", "content": feedback},
+        ]
+    raise LLMError(f"AI 응답을 사용할 수 없습니다: {last_error}")
